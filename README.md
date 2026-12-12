@@ -1,37 +1,37 @@
-Lithography Hotspot Detection - Multi-Representation Learning
+# Multi-Representation CNN for Lithography Hotspot Detection (ICCAD-12)
 
-Quick Start
+## Question
+Does combining three layout views (original, Canny edges, Gaussian density) help a small CNN find lithography hotspots?
 
-```bash
-# Setup
-python3 -m venv venv
-source venv/bin/activate
-pip install -r Source_Code/requirements.txt
+## Result
+Six seeds per method, models selected on validation data only, exact Wilcoxon tests.
+- No fusion method was significantly better than the best single view on most benchmarks.
+- ICCAD-3: three-way fusion was significantly worse (p = 0.031).
+- ICCAD-2: original beat original+edge in all six seeds (p = 0.031).
 
-# Run
-cd Source_Code
-bash run_complete_pipeline.sh
-```
-
-## Dataset
-- ICCAD-12 benchmark (5 datasets, 164k images)
-- Download from: http://www.ispd.cc/contests/12/](https://drive.google.com/file/d/1jx7gDR92sqoIw2Nh4NGwwZwC-qNp2osd/view)
-- Extract to: `data/iccad-official/`
-
-## Results
-- Individual representations: 49.9% - 96.9% balanced accuracy
-- Edge representation best (96.9% on ICCAD-2)
-- Fusion degrades performance (-30% on some benchmarks)
-- Key finding: No universal best approach
+Full numbers: `results/summary.md`. Earlier single-seed claims were withdrawn;
 
 ## Files
-- `Source_Code/`: Training scripts
-- `EXECUTION_INSTRUCTIONS_SIMPLE.md`: Detailed run guide
-- `DATASET_PREPROCESSING_DESCRIPTION.md`: Data details
+- `run_experiments_v3_efficient.py`: training and evaluation
+- `scripts/make_figures.py`: builds the figures in `figures/`
+- `results/`: per-seed JSON and `summary.md`
 
-## Issues?
-- Memory error → `config.BATCH_SIZE = 8`
-- GPU error → `config.DEVICE = "cpu"`
-- Dataset not found → Update `DATA_ROOT` in config.py
+## Reproduce
+```bash
+pip install -r requirements.txt
+python run_experiments_v3_efficient.py --benches iccad3 iccad4 iccad5
+python scripts/make_figures.py
+```
 
-Duration: 2-3 hours (GPU) / 4-5 hours (CPU)
+Set `DATA_ROOT` in the script to your ICCAD-12 folder first. The dataset is not included; get it from http://www.ispd.cc/contests/12/
+Earlier versions - hotspot detection part1 and part2 used different image sizes for reduction in the training time.
+The .sh file is the same as part1 and part2 files but combined.
+The run_experiments_v2_cached produces unwanted cache data.
+Reproduce with the final efficient version-run_experiments_v3.
+
+## Limitations
+- ICCAD-1 validation is saturated, so its thresholds are weakly determined.
+
+
+## License
+See `LICENSE`.
