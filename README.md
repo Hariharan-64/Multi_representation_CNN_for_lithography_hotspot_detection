@@ -26,8 +26,8 @@ python scripts/make_figures.py
 Set `DATA_ROOT` in the script to your ICCAD-12 folder first. The dataset is not included; get it from http://www.ispd.cc/contests/12/
 Earlier versions - hotspot detection part1 and part2 used different image sizes for reduction in the training time.
 The .sh file is the same as part1 and part2 files but combined.
-The run_experiments_v2_cached produces unwanted cache data.
-Reproduce with the final efficient version-run_experiments_v3.
+The run_experiments_v2_cached produces cache data for reduction in training time but takes up too much memory space.
+So, reproduce with the final efficient version-run_experiments_v3.
 
 ## Limitations
 - ICCAD-1 validation is saturated, so its thresholds are weakly determined.
